@@ -1,0 +1,63 @@
+.recommendation-card {
+  height: 100%;
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.recommendation-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.recommendation-card .card-body {
+  height: 100%;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.recommendation-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.recommendation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.recommendation-title {
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.recommendation-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.recommendation-footer {
+  padding-top: var(--space-xs);
+}
+
+.recommendation-btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.recommendation-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}

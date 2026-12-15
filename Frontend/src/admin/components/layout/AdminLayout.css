@@ -1,0 +1,27 @@
+.admin-shell {
+  --admin-bg: #f5f7fa;
+  --admin-surface: #fff;
+  --admin-ink: #1d2939;
+  --admin-muted: #667085;
+  --admin-border: #e4e7ec;
+  --admin-accent: #2563eb;
+  --admin-accent-dark: #1d4ed8;
+  min-height: 100vh;
+  display: flex;
+  color: var(--admin-ink);
+  background: var(--admin-bg);
+  font-family: var(--font-sans);
+}
+
+.admin-shell :where(button, a, input, select):focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.admin-main { min-width: 0; min-height: 100vh; flex: 1; display: flex; flex-direction: column; }
+.admin-content { width: 100%; max-width: 1600px; flex: 1; margin: 0 auto; padding: 1.65rem clamp(1rem, 2.4vw, 2rem) 2rem; }
+.admin-page-loading { min-height: 45vh; display: grid; place-items: center; color: var(--admin-muted); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .admin-content { padding-top: 1.25rem; }
+}

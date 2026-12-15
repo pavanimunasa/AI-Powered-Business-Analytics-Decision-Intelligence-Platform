@@ -1,0 +1,533 @@
+/* ==========================================================================
+   Dataset Summary Page Styles
+   ========================================================================== */
+
+.dataset-summary-page {
+  width: 100%;
+  padding-bottom: var(--space-2xl);
+  animation: summary-fade-in 0.35s ease-out both;
+}
+
+@keyframes summary-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SECTION 1: Page Header */
+.summary-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-page-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-page-title {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.summary-page-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.summary-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.summary-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.summary-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.summary-section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.summary-section-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* SECTION 3: Summary Statistics Grid */
+.summary-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* SECTION 4, 7, 8: Quality + Missing + Duplicates */
+.summary-quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.missing-values-card,
+.duplicates-card {
+  height: 100%;
+}
+
+.missing-total-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.875rem;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-xs);
+}
+
+.missing-total-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.missing-total-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.missing-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.missing-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.missing-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+}
+
+.missing-bar-col {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.missing-bar-count {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.missing-bar-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.missing-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-warning));
+  transition: width 0.5s ease;
+}
+
+.missing-bar-25 {
+  width: 45%;
+}
+
+.missing-bar-40 {
+  width: 73%;
+}
+
+.missing-bar-12 {
+  width: 22%;
+}
+
+.missing-bar-55 {
+  width: 100%;
+}
+
+/* SECTION 8: Duplicate Records */
+.duplicates-card .card-body {
+  height: 100%;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.duplicates-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.duplicate-stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.875rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.duplicate-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.duplicate-stat-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.duplicate-stat-warn {
+  color: var(--color-danger);
+}
+
+.duplicate-stat-ok {
+  color: var(--color-success);
+}
+
+.duplicates-note {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.duplicates-btn {
+  width: 100%;
+}
+
+/* SECTION 6: Column Profiles */
+.columns-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* SECTION 9: Dataset Distribution */
+.distribution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.distribution-card {
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.distribution-card:hover {
+  transform: translateY(-3px);
+}
+
+.distribution-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.distribution-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.distribution-icon-primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.distribution-icon-secondary {
+  background-color: rgba(139, 92, 246, 0.12);
+  color: var(--color-secondary);
+}
+
+.distribution-icon-accent {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--color-accent);
+}
+
+.distribution-icon-success {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: var(--color-success);
+}
+
+.distribution-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.distribution-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.distribution-label {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* SECTION 10: Basic Statistics Table */
+.basic-stats-card {
+  width: 100%;
+}
+
+.basic-stats-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.basic-stats-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.basic-stats-table th {
+  padding: 0.75rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.basic-stats-table td {
+  padding: 0.8rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.basic-stats-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.basic-stats-table tbody tr:hover {
+  background-color: var(--color-bg);
+}
+
+.basic-stats-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.basic-stats-feature {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.basic-stats-muted {
+  color: var(--color-text-secondary);
+}
+
+/* SECTION 11: Dataset Health Indicators */
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.health-card {
+  border-top-width: 3px;
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.health-card:hover {
+  transform: translateY(-3px);
+}
+
+.health-card-primary {
+  border-top-color: var(--color-primary);
+}
+
+.health-card-secondary {
+  border-top-color: var(--color-secondary);
+}
+
+.health-card-accent {
+  border-top-color: var(--color-accent);
+}
+
+.health-card-success {
+  border-top-color: var(--color-success);
+}
+
+.health-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.health-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+}
+
+.health-icon-primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.health-icon-secondary {
+  background-color: rgba(139, 92, 246, 0.12);
+  color: var(--color-secondary);
+}
+
+.health-icon-accent {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--color-accent);
+}
+
+.health-icon-success {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: var(--color-success);
+}
+
+.health-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.health-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* SECTION 12: Quick Insights */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* SECTION 13: Recommended Next Steps */
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1280px) {
+  .summary-quality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .health-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .summary-stats-grid,
+  .distribution-grid,
+  .recommendations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-stats-grid,
+  .summary-quality-grid,
+  .columns-profile-grid,
+  .distribution-grid,
+  .health-grid,
+  .insights-grid,
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-page-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

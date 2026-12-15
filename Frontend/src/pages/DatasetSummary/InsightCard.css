@@ -1,0 +1,66 @@
+.summary-insight-card {
+  height: 100%;
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.summary-insight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.summary-insight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.summary-insight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  font-size: 1.0625rem;
+  flex-shrink: 0;
+}
+
+.summary-insight-icon-primary {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.summary-insight-icon-secondary {
+  background-color: rgba(139, 92, 246, 0.12);
+  color: var(--color-secondary);
+}
+
+.summary-insight-icon-success {
+  background-color: rgba(34, 197, 94, 0.14);
+  color: var(--color-success);
+}
+
+.summary-insight-icon-warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.summary-insight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-insight-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.summary-insight-text {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}

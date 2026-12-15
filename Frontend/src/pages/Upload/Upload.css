@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Upload Dataset Page Styles
+   ========================================================================== */
+
+.upload-page {
+  width: 100%;
+  padding-bottom: var(--space-2xl);
+  animation: upload-fade-in 0.35s ease-out both;
+}
+
+@keyframes upload-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Page Header */
+.upload-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-page-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.upload-page-title {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.upload-page-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.upload-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Main Content Grid */
+.upload-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(270px, 1fr);
+  align-items: start;
+  gap: var(--space-lg);
+}
+
+.upload-primary-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.upload-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+/* 5. Dataset Information & 6. Upload Guidelines */
+.upload-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.dataset-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dataset-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dataset-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dataset-info-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.dataset-info-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.upload-guidelines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.upload-guideline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.upload-guideline-icon {
+  color: var(--color-success);
+  font-size: 0.9375rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* Section Heading */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.upload-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.upload-section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.upload-section-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* 7. Supported Dataset Examples */
+.upload-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.upload-example-card {
+  height: 100%;
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.upload-example-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.upload-example-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.upload-example-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.upload-example-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.upload-example-desc {
+  font-size: 0.8375rem;
+  color: var(--color-text-secondary);
+}
+
+/* 8. Recently Uploaded Datasets Table */
+.upload-recent-card {
+  width: 100%;
+}
+
+.upload-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.upload-recent-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.upload-recent-table th {
+  padding: 0.75rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.upload-recent-table td {
+  padding: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.upload-recent-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.upload-recent-table tbody tr:hover {
+  background-color: var(--color-bg);
+}
+
+.upload-recent-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.upload-table-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.upload-table-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+}
+
+.upload-table-muted {
+  color: var(--color-text-secondary);
+}
+
+.upload-table-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.upload-table-status-completed {
+  color: #15803d;
+  background-color: rgba(34, 197, 94, 0.14);
+}
+
+.upload-table-status-ready {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.upload-table-status-processing {
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.15);
+}
+
+.upload-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.upload-icon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.upload-icon-action-btn:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+  border-color: #d1d5db;
+}
+
+.upload-icon-action-danger:hover {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* 9. Quick Tips Section */
+.upload-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.upload-tip-card {
+  transition: transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.upload-tip-card:hover {
+  transform: translateY(-2px);
+}
+
+.upload-tip-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.upload-tip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background-color: rgba(245, 158, 11, 0.12);
+  color: var(--color-warning);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.upload-tip-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* 10. Upload Activity Timeline */
+.upload-activity-card {
+  width: 100%;
+}
+
+.upload-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.upload-timeline::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 16px;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+/* Preview Modal */
+.upload-preview-modal {
+  max-width: 680px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .upload-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-examples-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upload-info-grid,
+  .upload-examples-grid,
+  .upload-tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .upload-page-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
